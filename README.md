@@ -1,32 +1,35 @@
-# React + TypeScript + Vite
+# GNSS Forecast — PRESTO Dashboard UI
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Pixel-faithful recreation of the ISRO GNSS Forecast (Predictive Residual Error Spatio-Temporal
+Orchestrator) mission-control dashboard.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 19 + TypeScript + Vite
+- Tailwind CSS (dark mission-control theme)
+- Recharts (prediction + residual time series)
+- lucide-react icons
 
-## React Compiler
+## Run
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build
+npm run lint     # tsc --noEmit
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Layout
+
+- `src/components/Sidebar.tsx` — nav rail + PRESTO build/connection card
+- `src/components/Header.tsx` — ISRO mark, UTC clock, system status, user menu
+- `src/components/KpiStrip.tsx` — six KPI tiles
+- `src/components/GlobePanel.tsx` — constellation view: night-lights globe, orbit rings,
+  clickable satellites, health legend, view controls
+- `src/components/SelectedSatellite.tsx` — selected satellite details + 24 hr prediction chart
+- `src/components/RecentForecasts.tsx`, `ResidualChart.tsx`, `AlertsPanel.tsx`
+- `src/components/StatusBar.tsx` — GPU, models, uptime, API, queue
+- `src/data.ts` — mock constellation, forecast, alert, and time-series data
+
+Clicking a satellite in the constellation view drives the Selected Satellite panel.
+All data is mock/static; wiring to the FastAPI backend is a drop-in replacement of `src/data.ts`.
